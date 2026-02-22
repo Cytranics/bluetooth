@@ -1,0 +1,613 @@
+<UserControl x:Class="BleScanner.SecurityToolsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="800" d:DesignWidth="380"
+             Background="#0a1628">
+    
+    <UserControl.Resources>
+        <!-- Accent Colors -->
+        <SolidColorBrush x:Key="FuzzingAccent" Color="#F97316"/>
+        <SolidColorBrush x:Key="EnumerationAccent" Color="#A855F7"/>
+        <SolidColorBrush x:Key="ReplayAccent" Color="#22D3EE"/>
+        <SolidColorBrush x:Key="SecurityAccent" Color="#22C55E"/>
+        <SolidColorBrush x:Key="VulnAccent" Color="#EF4444"/>
+        
+        <!-- Card Style -->
+        <Style x:Key="SecurityCard" TargetType="Border">
+            <Setter Property="Background" Value="#0f1f3d"/>
+            <Setter Property="BorderBrush" Value="#1a365d"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="Padding" Value="12"/>
+        </Style>
+        
+        <!-- Card Header Style -->
+        <Style x:Key="CardHeader" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        
+        <!-- Danger Button Style -->
+        <Style x:Key="DangerButton" TargetType="Button">
+            <Setter Property="Background" Value="#991b1b"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#b91c1c"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#374151"/>
+                    <Setter Property="Foreground" Value="#6b7280"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Warning Button Style -->
+        <Style x:Key="WarningButton" TargetType="Button">
+            <Setter Property="Background" Value="#92400e"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#b45309"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#374151"/>
+                    <Setter Property="Foreground" Value="#6b7280"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Primary Button Style -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#1d4ed8"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2563eb"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#374151"/>
+                    <Setter Property="Foreground" Value="#6b7280"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Secondary Button Style -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#374151"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#4b5563"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#1f2937"/>
+                    <Setter Property="Foreground" Value="#6b7280"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Badge Styles -->
+        <Style x:Key="SuccessBadge" TargetType="Border">
+            <Setter Property="Background" Value="#14532d"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+        
+        <Style x:Key="WarningBadge" TargetType="Border">
+            <Setter Property="Background" Value="#78350f"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+        
+        <Style x:Key="DangerBadge" TargetType="Border">
+            <Setter Property="Background" Value="#7f1d1d"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+        
+        <Style x:Key="InfoBadge" TargetType="Border">
+            <Setter Property="Background" Value="#1e3a5f"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="6,2"/>
+        </Style>
+        
+        <!-- ComboBox Style -->
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#1a365d"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2d4a7c"/>
+            <Setter Property="Padding" Value="8,6"/>
+        </Style>
+        
+        <!-- TextBox Style -->
+        <Style x:Key="DarkTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#1a365d"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#2d4a7c"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="CaretBrush" Value="White"/>
+        </Style>
+        
+        <!-- ListBox Style -->
+        <Style x:Key="DarkListBox" TargetType="ListBox">
+            <Setter Property="Background" Value="#0a1628"/>
+            <Setter Property="BorderBrush" Value="#1a365d"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </UserControl.Resources>
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="12">
+            
+            <!-- Panel Header -->
+            <TextBlock Text="SECURITY TOOLS" FontSize="16" FontWeight="Bold" Foreground="#94a3b8" Margin="0,0,0,16"/>
+            
+            <!-- 1. FUZZING ENGINE CARD -->
+            <Border Style="{StaticResource SecurityCard}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#F97316" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Ellipse Width="12" Height="12" Fill="{StaticResource FuzzingAccent}"/>
+                        <TextBlock Text="FUZZING ENGINE" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
+                    
+                    <!-- Target Characteristic -->
+                    <TextBlock Text="Target Characteristic" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="FuzzTargetCombo" Style="{StaticResource DarkComboBox}" 
+                              Margin="0,0,0,8" IsEnabled="{Binding IsConnected}"/>
+                    
+                    <!-- Payload Type -->
+                    <TextBlock Text="Payload Type" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="FuzzPayloadTypeCombo" Style="{StaticResource DarkComboBox}" Margin="0,0,0,8">
+                        <ComboBoxItem Content="Buffer Overflow" IsSelected="True"/>
+                        <ComboBoxItem Content="Format String"/>
+                        <ComboBoxItem Content="Integer Bounds"/>
+                        <ComboBoxItem Content="Null Bytes"/>
+                        <ComboBoxItem Content="Unicode"/>
+                        <ComboBoxItem Content="Bit Flip"/>
+                        <ComboBoxItem Content="Custom"/>
+                    </ComboBox>
+                    
+                    <!-- Parameters -->
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Delay (ms)" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox x:Name="FuzzDelayTextBox" Text="100" Style="{StaticResource DarkTextBox}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Max Iterations" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox x:Name="FuzzIterationsTextBox" Text="100" Style="{StaticResource DarkTextBox}"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Auto-reconnect -->
+                    <CheckBox x:Name="FuzzAutoReconnectCheck" Content="Auto-reconnect on disconnect" 
+                              Foreground="#94a3b8" IsChecked="True" Margin="0,0,0,12"/>
+                    
+                    <!-- Progress -->
+                    <ProgressBar x:Name="FuzzProgressBar" Height="4" Background="#1a365d" 
+                                 Foreground="{StaticResource FuzzingAccent}" Margin="0,0,0,8" Visibility="Collapsed"/>
+                    <TextBlock x:Name="FuzzProgressText" Foreground="#94a3b8" FontSize="11" 
+                               Margin="0,0,0,8" Visibility="Collapsed"/>
+                    
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="FuzzStartButton" Content="Start Fuzzing" 
+                                Style="{StaticResource DangerButton}" Click="FuzzStart_Click"/>
+                        <Button x:Name="FuzzPauseButton" Content="Pause" 
+                                Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                Click="FuzzPause_Click" Visibility="Collapsed"/>
+                        <Button x:Name="FuzzStopButton" Content="Stop" 
+                                Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                Click="FuzzStop_Click" Visibility="Collapsed"/>
+                    </StackPanel>
+                    
+                    <!-- Log -->
+                    <Expander Header="Fuzzing Log" Foreground="#94a3b8" Margin="0,12,0,0">
+                        <ListBox x:Name="FuzzLogList" Style="{StaticResource DarkListBox}" 
+                                 Height="120" Margin="0,8,0,0"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            
+            <!-- 2. HIDDEN ENUMERATION CARD -->
+            <Border Style="{StaticResource SecurityCard}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#A855F7" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Ellipse Width="12" Height="12" Fill="{StaticResource EnumerationAccent}"/>
+                        <TextBlock Text="HIDDEN ENUMERATION" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
+                    
+                    <!-- Scan Mode -->
+                    <TextBlock Text="Scan Mode" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="EnumModeCombo" Style="{StaticResource DarkComboBox}" Margin="0,0,0,8">
+                        <ComboBoxItem Content="Quick (0x0001-0x00FF)" IsSelected="True"/>
+                        <ComboBoxItem Content="Full (0x0001-0xFFFF)"/>
+                        <ComboBoxItem Content="Custom Range"/>
+                    </ComboBox>
+                    
+                    <!-- Handle Range -->
+                    <Grid x:Name="EnumCustomRangeGrid" Margin="0,0,0,8" Visibility="Collapsed">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="8"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Start Handle" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox x:Name="EnumStartHandle" Text="0x0001" Style="{StaticResource DarkTextBox}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="End Handle" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox x:Name="EnumEndHandle" Text="0x00FF" Style="{StaticResource DarkTextBox}"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Progress -->
+                    <ProgressBar x:Name="EnumProgressBar" Height="4" Background="#1a365d" 
+                                 Foreground="{StaticResource EnumerationAccent}" Margin="0,0,0,4" Visibility="Collapsed"/>
+                    <TextBlock x:Name="EnumProgressText" Foreground="#94a3b8" FontSize="11" 
+                               Margin="0,0,0,8" Visibility="Collapsed"/>
+                    
+                    <!-- Buttons -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button x:Name="EnumStartButton" Content="Start Enumeration" 
+                                Style="{StaticResource WarningButton}" Click="EnumStart_Click"/>
+                        <Button x:Name="EnumStopButton" Content="Stop" 
+                                Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                Click="EnumStop_Click" Visibility="Collapsed"/>
+                    </StackPanel>
+                    
+                    <!-- Results -->
+                    <Expander Header="Discovered Characteristics" Foreground="#94a3b8" IsExpanded="True">
+                        <DataGrid x:Name="EnumResultsGrid" AutoGenerateColumns="False" 
+                                  Background="#0a1628" Foreground="White" BorderBrush="#1a365d"
+                                  RowBackground="#0f1f3d" AlternatingRowBackground="#0a1628"
+                                  Height="150" Margin="0,8,0,0" IsReadOnly="True"
+                                  HeadersVisibility="Column" GridLinesVisibility="None">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Handle" Binding="{Binding HandleHex}" Width="70"/>
+                                <DataGridTextColumn Header="UUID" Binding="{Binding UuidString}" Width="100"/>
+                                <DataGridTextColumn Header="Props" Binding="{Binding Properties}" Width="80"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            
+            <!-- 3. REPLAY MODULE CARD -->
+            <Border Style="{StaticResource SecurityCard}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#22D3EE" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Ellipse Width="12" Height="12" Fill="{StaticResource ReplayAccent}"/>
+                        <TextBlock Text="REPLAY ATTACK" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
+                    
+                    <!-- Mode Tabs -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <RadioButton x:Name="ReplayCaptureMode" Content="Capture" GroupName="ReplayMode" 
+                                     IsChecked="True" Foreground="White" Margin="0,0,16,0"
+                                     Checked="ReplayMode_Changed"/>
+                        <RadioButton x:Name="ReplayPlaybackMode" Content="Replay" GroupName="ReplayMode" 
+                                     Foreground="White" Checked="ReplayMode_Changed"/>
+                    </StackPanel>
+                    
+                    <!-- Capture Panel -->
+                    <StackPanel x:Name="ReplayCapturePanel">
+                        <!-- Characteristics to Monitor -->
+                        <TextBlock Text="Characteristics to Monitor" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                        <ListBox x:Name="ReplayCharList" Style="{StaticResource DarkListBox}" 
+                                 Height="80" SelectionMode="Multiple" Margin="0,0,0,8"/>
+                        
+                        <!-- Capture Status -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock x:Name="ReplayCaptureStatus" Text="Not capturing" 
+                                       Foreground="#94a3b8" FontSize="12"/>
+                            <TextBlock x:Name="ReplayPacketCount" Text=" • 0 packets" 
+                                       Foreground="#94a3b8" FontSize="12"/>
+                        </StackPanel>
+                        
+                        <!-- Capture Buttons -->
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="ReplayCaptureStartButton" Content="Start Capture" 
+                                    Style="{StaticResource PrimaryButton}" Click="ReplayCaptureStart_Click"/>
+                            <Button x:Name="ReplayCaptureStopButton" Content="Stop" 
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                    Click="ReplayCaptureStop_Click" Visibility="Collapsed"/>
+                            <Button x:Name="ReplaySaveButton" Content="Save Session" 
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                    Click="ReplaySave_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Replay Panel -->
+                    <StackPanel x:Name="ReplayPlaybackPanel" Visibility="Collapsed">
+                        <!-- Replay Speed -->
+                        <TextBlock Text="Replay Speed" Foreground="#94a3b8" FontSize="11" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="ReplaySpeedCombo" Style="{StaticResource DarkComboBox}" Margin="0,0,0,8">
+                            <ComboBoxItem Content="0.5x"/>
+                            <ComboBoxItem Content="1x (Original)" IsSelected="True"/>
+                            <ComboBoxItem Content="2x"/>
+                            <ComboBoxItem Content="Instant"/>
+                        </ComboBox>
+                        
+                        <!-- Replay Progress -->
+                        <ProgressBar x:Name="ReplayProgressBar" Height="4" Background="#1a365d" 
+                                     Foreground="{StaticResource ReplayAccent}" Margin="0,0,0,8" Visibility="Collapsed"/>
+                        
+                        <!-- Replay Buttons -->
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="ReplayLoadButton" Content="Load Session" 
+                                    Style="{StaticResource SecondaryButton}" Click="ReplayLoad_Click"/>
+                            <Button x:Name="ReplayStartButton" Content="Replay All" 
+                                    Style="{StaticResource PrimaryButton}" Margin="8,0,0,0" 
+                                    Click="ReplayStart_Click"/>
+                            <Button x:Name="ReplayStopReplayButton" Content="Stop" 
+                                    Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                    Click="ReplayStopReplay_Click" Visibility="Collapsed"/>
+                        </StackPanel>
+                    </StackPanel>
+                    
+                    <!-- Captured Packets -->
+                    <Expander Header="Captured Packets" Foreground="#94a3b8" Margin="0,12,0,0">
+                        <DataGrid x:Name="ReplayPacketsGrid" AutoGenerateColumns="False" 
+                                  Background="#0a1628" Foreground="White" BorderBrush="#1a365d"
+                                  RowBackground="#0f1f3d" AlternatingRowBackground="#0a1628"
+                                  Height="120" Margin="0,8,0,0" IsReadOnly="True"
+                                  HeadersVisibility="Column" GridLinesVisibility="None">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Dir" Binding="{Binding DirectionText}" Width="35"/>
+                                <DataGridTextColumn Header="Characteristic" Binding="{Binding CharacteristicName}" Width="100"/>
+                                <DataGridTextColumn Header="Data" Binding="{Binding DataHex}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            
+            <!-- 4. SECURITY ANALYSIS CARD -->
+            <Border Style="{StaticResource SecurityCard}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#22C55E" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Ellipse Width="12" Height="12" Fill="{StaticResource SecurityAccent}"/>
+                        <TextBlock Text="SECURITY ANALYSIS" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
+                    
+                    <!-- Status Badges Grid -->
+                    <Grid x:Name="SecurityBadgesGrid" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Pairing Mode -->
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,8,8">
+                            <TextBlock Text="Pairing Mode" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityPairingBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityPairingText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Encryption -->
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,8">
+                            <TextBlock Text="Encryption" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityEncryptionBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityEncryptionText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- MITM Protection -->
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,8,8">
+                            <TextBlock Text="MITM Protection" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityMitmBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityMitmText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Secure Connections -->
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,8">
+                            <TextBlock Text="LE Secure Conn" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityLescBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityLescText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Bonded -->
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="Bonded" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityBondedBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityBondedText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                        
+                        <!-- Key Size -->
+                        <StackPanel Grid.Row="2" Grid.Column="1">
+                            <TextBlock Text="Key Size" Foreground="#64748b" FontSize="10"/>
+                            <Border x:Name="SecurityKeySizeBadge" Style="{StaticResource InfoBadge}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="SecurityKeySizeText" Text="Unknown" Foreground="White" FontSize="11"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Analyze Button -->
+                    <Button x:Name="SecurityAnalyzeButton" Content="Run Analysis" 
+                            Style="{StaticResource PrimaryButton}" Click="SecurityAnalyze_Click"/>
+                    
+                    <!-- Raw Flags -->
+                    <Expander Header="Raw Security Flags" Foreground="#94a3b8" Margin="0,12,0,0">
+                        <ListBox x:Name="SecurityFlagsList" Style="{StaticResource DarkListBox}" 
+                                 Height="100" Margin="0,8,0,0"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            
+            <!-- 5. VULNERABILITY SCANNER CARD -->
+            <Border Style="{StaticResource SecurityCard}">
+                <Border.Effect>
+                    <DropShadowEffect Color="#EF4444" BlurRadius="8" ShadowDepth="0" Opacity="0.3"/>
+                </Border.Effect>
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Ellipse Width="12" Height="12" Fill="{StaticResource VulnAccent}"/>
+                        <TextBlock Text="VULNERABILITY SCAN" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
+                    
+                    <!-- Summary -->
+                    <Border x:Name="VulnSummaryBorder" Background="#1a0a0a" CornerRadius="4" 
+                            Padding="12" Margin="0,0,0,12" Visibility="Collapsed">
+                        <StackPanel>
+                            <TextBlock x:Name="VulnSummaryText" Text="0 vulnerabilities found" 
+                                       Foreground="White" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                                <Border Style="{StaticResource DangerBadge}" Margin="0,0,4,0">
+                                    <TextBlock x:Name="VulnCriticalCount" Text="0 Critical" Foreground="White" FontSize="10"/>
+                                </Border>
+                                <Border Background="#7c2d12" CornerRadius="4" Padding="6,2" Margin="0,0,4,0">
+                                    <TextBlock x:Name="VulnHighCount" Text="0 High" Foreground="White" FontSize="10"/>
+                                </Border>
+                                <Border Style="{StaticResource WarningBadge}" Margin="0,0,4,0">
+                                    <TextBlock x:Name="VulnMediumCount" Text="0 Medium" Foreground="White" FontSize="10"/>
+                                </Border>
+                                <Border Style="{StaticResource SuccessBadge}">
+                                    <TextBlock x:Name="VulnLowCount" Text="0 Low" Foreground="White" FontSize="10"/>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Progress -->
+                    <ProgressBar x:Name="VulnProgressBar" Height="4" Background="#1a365d" 
+                                 Foreground="{StaticResource VulnAccent}" Margin="0,0,0,4" Visibility="Collapsed"/>
+                    <TextBlock x:Name="VulnProgressText" Foreground="#94a3b8" FontSize="11" 
+                               Margin="0,0,0,8" Visibility="Collapsed"/>
+                    
+                    <!-- Scan Button -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button x:Name="VulnScanButton" Content="Run Full Scan" 
+                                Style="{StaticResource DangerButton}" Click="VulnScan_Click"/>
+                        <Button x:Name="VulnStopButton" Content="Stop" 
+                                Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                Click="VulnStop_Click" Visibility="Collapsed"/>
+                        <Button x:Name="VulnExportButton" Content="Export Report" 
+                                Style="{StaticResource SecondaryButton}" Margin="8,0,0,0" 
+                                Click="VulnExport_Click" Visibility="Collapsed"/>
+                    </StackPanel>
+                    
+                    <!-- Findings by Category -->
+                    <Expander x:Name="VulnProtocolExpander" Header="Protocol Vulnerabilities" 
+                              Foreground="#94a3b8" Margin="0,0,0,4">
+                        <ListBox x:Name="VulnProtocolList" Style="{StaticResource DarkListBox}" 
+                                 Height="80" Margin="0,8,0,0"/>
+                    </Expander>
+                    
+                    <Expander x:Name="VulnSocExpander" Header="SoC/Firmware Vulnerabilities" 
+                              Foreground="#94a3b8" Margin="0,0,0,4">
+                        <ListBox x:Name="VulnSocList" Style="{StaticResource DarkListBox}" 
+                                 Height="80" Margin="0,8,0,0"/>
+                    </Expander>
+                    
+                    <Expander x:Name="VulnImplExpander" Header="Implementation Issues" 
+                              Foreground="#94a3b8">
+                        <ListBox x:Name="VulnImplList" Style="{StaticResource DarkListBox}" 
+                                 Height="80" Margin="0,8,0,0"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
